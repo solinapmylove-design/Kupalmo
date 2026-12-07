@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barangay Resident Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <h1>🏛️ Barangay Management System</h1>
+        <p>Resident Information Management</p>
+    </div>
+</header>
+
+<nav>
+    <button onclick="showSection('dashboard')">Dashboard</button>
+    <button onclick="showSection('residents')">Residents</button>
+    <button onclick="showSection('addResident')">Add Resident</button>
+</nav>
+
+<main>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard" class="section active">
+        <h2>Dashboard</h2>
+
+        <div class="dashboard-cards">
+            <div class="card">
+                <h3>Total Residents</h3>
+                <p id="totalResidents">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Male</h3>
+                <p id="totalMale">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Female</h3>
+                <p id="totalFemale">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Households</h3>
+                <p id="totalHouseholds">0</p>
+            </div>
+        </div>
+
+        <h3>Barangay Resident Records</h3>
+        <p>Welcome to the Barangay Resident Management System.</p>
+        <p>Manage, search, update, and monitor resident information.</p>
+    </section>
+
+    <!-- RESIDENT LIST -->
+    <section id="residents" class="section">
+        <h2>Resident Information</h2>
+
+        <div class="search-area">
+            <input type="text" id="searchInput"
+                placeholder="Search resident name..."
+                oninput="displayResidents()">
+
+            <select id="genderFilter"
+                onchange="displayResidents()">
+                <option value="">All Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Full Name</th>
+                        <th>Gender</th>
+                        <th>Age</th>
+                        <th>Address</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="residentTable"></tbody>
+            </table>
+        </div>
+
+        <button class="export-btn" onclick="exportCSV()">
+            Export to CSV
+        </button>
+    </section>
+
+    <!-- ADD RESIDENT -->
+    <section id="addResident" class="section">
+        <h2 id="formTitle">Add New Resident</h2>
+
+        <form id="residentForm">
+            <input type="hidden" id="editId">
+
+            <label>First Name</label>
+            <input type="text" id="firstName" required>
+
+            <label>Middle Name</label>
+            <input type="text" id="middleName">
+
+            <label>Last Name</label>
+            <input type="text" id="lastName" required>
+
+            <label>Birth Date</label>
+            <input type="date" id="birthDate" required>
+
+            <label>Gender</label>
+            <select id="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+
+            <label>Civil Status</label>
+            <select id="civilStatus" required>
+                <option value="">Select Status</option>
+                <option>Single</option>
+                <option>Married</option>
+                <option>Widowed</option>
+                <option>Separated</option>
+            </select>
+
+            <label>Contact Number</label>
+            <input type="tel" id="contact" maxlength="11"
+                pattern="[0-9]{11}" placeholder="09XXXXXXXXX">
+
+            <label>Household Number</label>
+            <input type="text" id="household" required>
+
+            <label>Complete Address</label>
+            <textarea id="address" required></textarea>
+
+            <label>Occupation</label>
+            <input type="text" id="occupation">
+
+            <button type="submit" class="save-btn">
+                Save Resident
+            </button>
+
+            <button type="button" class="cancel-btn"
+                onclick="resetForm()">
+                Clear Form
+            </button>
+        </form>
+    </section>
+
+</main>
+
+<footer>
+    <p>Barangay Resident Management System</p>
+    <p>© 2026 Barangay Information System</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
