@@ -1,233 +1,112 @@
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+/* LOGIN DESIGN */
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f2f5f3;
-    color: #333;
-}
-
-header {
-    background: #126b45;
-    color: white;
-    padding: 25px 15px;
-    text-align: center;
-}
-
-header h1 {
-    font-size: 24px;
-    margin-bottom: 8px;
-}
-
-header p {
-    font-size: 14px;
-}
-
-nav {
-    background: #084c32;
+.login-container {
+    min-height: 100vh;
     display: flex;
     justify-content: center;
-    flex-wrap: wrap;
-    gap: 5px;
-    padding: 12px;
-}
-
-nav button {
-    border: none;
-    padding: 12px 18px;
-    background: #198754;
-    color: white;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-nav button:hover {
-    background: #28a568;
-}
-
-main {
-    width: 95%;
-    max-width: 1100px;
-    margin: 25px auto;
-    min-height: 450px;
-}
-
-.section {
-    display: none;
-    background: white;
-    padding: 22px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px #00000012;
-}
-
-.section.active {
-    display: block;
-}
-
-h2 {
-    color: #126b45;
-    margin-bottom: 20px;
-}
-
-.dashboard-cards {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 15px;
-    margin-bottom: 30px;
-}
-
-.card {
-    background: #e2f3e9;
-    border-left: 5px solid #198754;
+    align-items: center;
+    background: linear-gradient(135deg, #064e32, #20a66a);
     padding: 20px;
-    border-radius: 8px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 380px;
+    background: hwb(0 52% 0%);
+    padding: 30px 25px;
+    border-radius: 12px;
     text-align: center;
+    box-shadow: 0 10pxpx 20px #00000030;
 }
 
-.card h3 {
-    font-size: 14px;
-    margin-bottom: 12px;
-}
-
-.card p {
+.login-box h1 {
     color: #126b45;
-    font-size: 30px;
-    font-weight: bold;
-}
-
-.search-area {
-    display: flex;
-    gap: 10px;
+    font-size: 26px;
     margin-bottom: 15px;
 }
 
-.search-area input,
-.search-area select {
-    flex: 1;
+.login-box h2 {
+    color: #333;
+    margin-bottom: 8px;
 }
 
-input, select, textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    margin: 7px 0 15px;
-    font-size: 14px;
+.login-box p {
+    color: #666;
+    margin-bottom: 20px;
 }
 
-textarea {
-    min-height: 85px;
-    resize: vertical;
-}
-
-label {
-    font-weight: bold;
-    font-size: 14px;
-}
-
-.table-container {
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 700px;
-}
-
-th, td {
-    padding: 12px;
-    border: 1px solid #ddd;
+.login-box form {
     text-align: left;
-    font-size: 13px;
 }
 
-th {
+.password-box {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.password-box input {
+    flex: 1;
+    min-width: 0;
+}
+
+.password-box button {
+    padding: 12px;
+    margin-top: -8px;
+    border: none;
+    background: #ddd;
+    border-radius: 5px;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 13px;
     background: #126b45;
     color: white;
-}
-
-tr:nth-child(even) {
-    background: #f5f8f6;
-}
-
-button {
-    cursor: pointer;
-}
-
-.edit-btn, .delete-btn {
     border: none;
-    padding: 7px 10px;
-    color: white;
-    border-radius: 4px;
-    margin: 2px;
-}
-
-.edit-btn {
-    background: #e6a323;
-}
-
-.delete-btn {
-    background: #dc3545;
-}
-
-.save-btn, .cancel-btn, .export-btn {
-    border: none;
-    padding: 12px 18px;
-    color: white;
     border-radius: 5px;
-    margin-top: 10px;
+    font-size: 16px;
+    font-weight: bold;
 }
 
-.save-btn, .export-btn {
+.login-btn:hover {
     background: #198754;
 }
 
-.cancel-btn {
-    background: #6c757d;
-    margin-left: 5px;
-}
-
-.save-btn:hover, .export-btn:hover {
-    background: #126b45;
-}
-
-footer {
-    text-align: center;
-    padding: 20px;
-    background: #084c32;
-    color: white;
-    margin-top: 30px;
+#loginError {
+    color: violet;
     font-size: 13px;
+    margin: 5px 0 12px;
 }
 
-@media (max-width: 700px) {
-    header h1 {
-        font-size: 19px;
-    }
+.login-footer {
+    font-size: 12px;
+    margin-top: 20px;
+}
 
-    .dashboard-cards {
-        grid-template-columns: repeat(2, 1fr);
-    }
+/* LOGOUT BUTTON */
 
-    nav button {
-        padding: 10px;
-        font-size: 12px;
-    }
+.logout-btn {
+    background: #dc3545;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    margin-top: 12px;
+}
 
-    .search-area {
-        flex-direction: column;
-    }
+.logout-btn:hover {
+    background: #b02a37;
+}
 
-    main {
-        width: 96%;
-    }
+header {
+    position: relative;
+    text-align: center;
+}
 
-    .section {
-        padding: 15px;
+@media (max-width: 500px) {
+    .login-box {
+        padding: 25px 18px;
     }
 }
